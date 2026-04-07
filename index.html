@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-gradient-1: #fafaf9;
+    --bg-gradient-2: #f0efed;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-solid: #ffffff;
+    --ink: #0c0c0c;
+    --ink-soft: #6b6b68;
+    --ink-faint: #a3a3a0;
+    --line: rgba(18, 18, 18, 0.06);
+    --line-strong: rgba(18, 18, 18, 0.1);
+    --accent: #e85d2f;
+    --accent-soft: rgba(232, 93, 47, 0.08);
+    --success: #0d9458;
+    --success-soft: rgba(13, 148, 88, 0.08);
+    --warn: #c2761a;
+    --warn-soft: rgba(194, 118, 26, 0.08);
+    --danger: #c93030;
+    --danger-soft: rgba(201, 48, 48, 0.08);
+    --shadow-sm: 0 1px 2px rgba(18, 18, 18, 0.04), 0 1px 1px rgba(18, 18, 18, 0.02);
+    --shadow-md: 0 4px 20px -4px rgba(18, 18, 18, 0.08), 0 2px 6px -2px rgba(18, 18, 18, 0.04);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232, 93, 47, 0.06), transparent),
+      linear-gradient(180deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+  }
+  .widget {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 24px 40px;
+  }
+  header {
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 16px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tab:hover:not([aria-selected="true"]) {
+    color: var(--ink);
+  }
+  .tab[aria-selected="true"] {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(18, 18, 18, 0.12);
+  }
+  .tab .count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(18, 18, 18, 0.06);
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tab[aria-selected="true"] .count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card {
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    animation: cardIn 400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .card:nth-child(1) { animation-delay: 0ms; }
+  .card:nth-child(2) { animation-delay: 40ms; }
+  .card:nth-child(3) { animation-delay: 80ms; }
+  .card:nth-child(4) { animation-delay: 120ms; }
+  .card:nth-child(5) { animation-delay: 160ms; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .title {
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 4px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta-dot {
+    width: 2.5px;
+    height: 2.5px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+  .badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .badge::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .badge.required  { background: var(--accent-soft); color: var(--accent); }
+  .badge.overdue   { background: var(--danger-soft); color: var(--danger); }
+  .badge.progress  { background: var(--warn-soft);   color: var(--warn); }
+  .badge.done      { background: var(--success-soft); color: var(--success); }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .bar {
+    flex: 1;
+    height: 5px;
+    background: rgba(18, 18, 18, 0.05);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #f47a50);
+    border-radius: 999px;
+    transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2px;
+  }
+  .card-id {
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .launch {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .launch:hover {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+    gap: 7px;
+  }
+  .launch .arrow {
+    transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .launch:hover .arrow {
+    transform: translateX(2px);
+  }
+  .empty {
+    text-align: center;
+    padding: 56px 24px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    background: var(--surface-solid);
+    border: 1px dashed var(--line-strong);
+    border-radius: 16px;
+  }
+  .empty-title {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+</style>
+</head>
+<body>
+<div class="widget">
+  <header>
+    <h1>My Learning</h1>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true"  data-tab="assigned">
+      Assigned <span class="count" id="count-assigned">0</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="progress">
+      In progress <span class="count" id="count-progress">0</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="completed">
+      Completed <span class="count" id="count-completed">0</span>
+    </button>
+  </div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<script>
+(() => {
+  const DATA = {
+    assigned: [
+      {
+        id: "WD-101",
+        title: "Information Security Essentials 2026",
+        dueDate: "2026-04-12",
+        duration: "45 min",
+        launchUrl: "#",
+        overdue: true,
+      },
+      {
+        id: "WD-204",
+        title: "Preventing Workplace Harassment",
+        dueDate: "2026-04-30",
+        duration: "30 min",
+        launchUrl: "#",
+      },
+      {
+        id: "WD-318",
+        title: "Data Privacy for Customer-Facing Teams",
+        dueDate: "2026-05-15",
+        duration: "1 hr",
+        launchUrl: "#",
+      },
+      {
+        id: "WD-422",
+        title: "Code of Conduct — Annual Refresher",
+        dueDate: "2026-05-22",
+        duration: "20 min",
+        launchUrl: "#",
+      },
+    ],
+    progress: [
+      {
+        id: "WD-507",
+        title: "Leading Through Change",
+        startedDate: "2026-03-20",
+        progress: 60,
+        launchUrl: "#",
+      },
+      {
+        id: "WD-612",
+        title: "Advanced Excel for Analysts",
+        startedDate: "2026-03-28",
+        progress: 25,
+        launchUrl: "#",
+      },
+      {
+        id: "WD-701",
+        title: "Giving Effective Feedback",
+        startedDate: "2026-04-01",
+        progress: 80,
+        launchUrl: "#",
+      },
+    ],
+    completed: [
+      {
+        id: "WD-099",
+        title: "Code of Conduct 2025",
+        completedDate: "2026-02-10",
+        launchUrl: "#",
+      },
+      {
+        id: "WD-150",
+        title: "New Hire Orientation",
+        completedDate: "2026-01-18",
+        launchUrl: "#",
+      },
+      {
+        id: "WD-188",
+        title: "GDPR Fundamentals",
+        completedDate: "2025-12-05",
+        launchUrl: "#",
+      },
+    ],
+  };
+
+  const listEl = document.getElementById("list");
+  let activeTab = "assigned";
+
+  function fmtDate(iso) {
+    if (!iso) return "";
+    return new Date(iso).toLocaleDateString(undefined, {
+      month: "short", day: "numeric", year: "numeric"
+    });
+  }
+
+  function renderCard(course) {
+    let badge, metaLine, progressBar = "", footer = "";
+
+    if (activeTab === "assigned") {
+      badge = course.overdue
+        ? `<span class="badge overdue">Overdue</span>`
+        : `<span class="badge required">Required</span>`;
+      metaLine = `Due ${fmtDate(course.dueDate)} <span class="meta-dot"></span> ${course.duration}`;
+      footer = `
+        <div class="card-footer">
+          <span class="card-id">${course.id}</span>
+          <a class="launch" href="${course.launchUrl}" target="_blank" rel="noopener">
+            Launch <span class="arrow">→</span>
+          </a>
+        </div>`;
+    } else if (activeTab === "progress") {
+      badge = `<span class="badge progress">${course.progress}%</span>`;
+      metaLine = `Started ${fmtDate(course.startedDate)}`;
+      progressBar = `
+        <div class="progress-row">
+          <div class="bar"><span style="width:${course.progress}%"></span></div>
+        </div>`;
+      footer = `
+        <div class="card-footer">
+          <span class="card-id">${course.id}</span>
+          <a class="launch" href="${course.launchUrl}" target="_blank" rel="noopener">
+            Resume <span class="arrow">→</span>
+          </a>
+        </div>`;
+    } else {
+      badge = `<span class="badge done">Completed</span>`;
+      metaLine = `Completed ${fmtDate(course.completedDate)}`;
+      footer = `
+        <div class="card-footer">
+          <span class="card-id">${course.id}</span>
+        </div>`;
+    }
+
+    return `
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="title">${course.title}</p>
+            <p class="meta">${metaLine}</p>
+          </div>
+          ${badge}
+        </div>
+        ${progressBar}
+        ${footer}
+      </article>
+    `;
+  }
+
+  function render() {
+    const items = DATA[activeTab] || [];
+    if (items.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty">
+          <p class="empty-title">All caught up</p>
+          <p>Nothing here right now.</p>
+        </div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+  }
+
+  function updateCounts() {
+    document.getElementById("count-assigned").textContent  = DATA.assigned.length;
+    document.getElementById("count-progress").textContent  = DATA.progress.length;
+    document.getElementById("count-completed").textContent = DATA.completed.length;
+  }
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b =>
+        b.setAttribute("aria-selected", b === btn ? "true" : "false")
+      );
+      activeTab = btn.dataset.tab;
+      render();
+    });
+  });
+
+  updateCounts();
+  render();
+})();
+</script>
+</body>
+</html>
